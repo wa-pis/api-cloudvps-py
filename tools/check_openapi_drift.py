@@ -14,6 +14,15 @@ SCHEMAS = {
     "v2": "https://api.cloudvps.reg.ru/v2/api/swagger.json",
 }
 METHODS = {"GET", "POST", "PUT", "DELETE", "PATCH"}
+# Reseller billing is intentionally outside SDK scope; do not ignore the whole namespace.
+UNSUPPORTED_OPERATIONS = {
+    "v2": {
+        ("GET", "/reseller/environments/consumption"),
+        ("GET", "/reseller/get_reseller_client_balance"),
+        ("POST", "/reseller/recharge"),
+        ("POST", "/reseller/refund"),
+    },
+}
 
 
 def load_json(url):
@@ -58,7 +67,11 @@ def main():
             unavailable = True
             lines.append(f"{version}: schema unavailable or invalid ({url}): {error}")
             continue
-        added, removed = sorted(actual - expected), sorted(expected - actual)
+        unsupported = (actual - expected) & UNSUPPORTED_OPERATIONS.get(version, set())
+        for operation in sorted(unsupported):
+            lines.append(f"{version}: unsupported (excluded from drift): {' '.join(operation)}")
+        added = sorted(actual - expected - unsupported)
+        removed = sorted(expected - actual)
         if added or removed:
             failed = True
             lines.append(f"{version} OpenAPI drift detected")
@@ -67,7 +80,7 @@ def main():
             for operation in removed:
                 lines.append(f"  removed: {' '.join(operation)}")
         else:
-            lines.append(f"{version}: {len(actual)} operations match")
+            lines.append(f"{version}: {len(actual - unsupported)} operations match")
     report = "\n".join(lines)
     print(report)
     summary = os.environ.get("GITHUB_STEP_SUMMARY")

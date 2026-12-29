@@ -18,15 +18,27 @@
 ## Monitoring diagnostics
 
 `python tools/check_openapi_drift.py` checks both schema versions independently.
-Exit 0 means a complete match, 1 means added/removed operations, and 2 means at
-least one schema was unavailable or invalid (other versions are still reported).
+Exit 0 means a match after explicit exclusions, 1 means added/removed operations,
+and 2 means at least one schema was unavailable or invalid (other versions are
+still reported).
 The workflow summary includes the same report. Downloads are retried once;
 client API mutations are never retried by this script.
 
-For 0.2.1, v1 verification is incomplete because the public endpoint times out.
-The reachable v2 schema adds four reseller operations, which remain outside the
-SDK manifest pending a separate scope decision. Monitoring intentionally stays
-non-green until these conditions are resolved; they are not suppressed for release.
+The following v2 method-path pairs are intentionally unsupported. Monitoring
+reports them as `unsupported (excluded from drift)` without failing the check:
+
+- `GET /reseller/environments/consumption`
+- `GET /reseller/get_reseller_client_balance`
+- `POST /reseller/recharge`
+- `POST /reseller/refund`
+
+The exact exclusions are recorded in `UNSUPPORTED_OPERATIONS` in the monitoring
+script, not the SDK endpoint manifest. New reseller paths or methods still fail
+the check, as do removals of supported operations. If an excluded operation is
+implemented later, its manifest entry takes precedence over the exclusion.
+
+During 0.2.1 verification, the public v1 endpoint timed out. Schema availability
+errors remain failures (exit 2); reseller exclusions do not suppress them.
 
 ## Recovery
 
