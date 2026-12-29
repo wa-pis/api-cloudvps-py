@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+- Treat four explicitly listed reseller billing operations as intentionally
+  unsupported in OpenAPI monitoring. Report them without drift failures while
+  retaining checks for all other changes and schema availability errors.
+
 ## 0.2.1 — 2026-12-29
 
 - Require Requests 2.34.2 or newer, below version 3.
