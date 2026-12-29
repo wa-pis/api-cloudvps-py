@@ -70,3 +70,26 @@ PyPI release, and Integrity API links were also checked successfully.
 
 The seven capability specs were synced to `openspec/specs/` before this change
 was archived.
+
+## Full lifecycle verification status (task 9.10)
+
+Status clarified on 2026-12-29 UTC: **partial / deferred, not passed**. This
+addendum records the remaining verification gap; it does not change the original
+release results above.
+
+During modernization, the maintainer reported provider-side `locked`
+restrictions and accepted that they cannot be resolved by the SDK. Private
+network deletion is also known to return HTTP 501. These limitations prevent
+claiming an unrestricted lifecycle with guaranteed cleanup.
+
+The committed release evidence confirms the read-only checks, but does not
+establish a complete set of mutating-operation results, cleanup outcomes, or
+costs. No historical resource inventory, charge amount, or successful cleanup
+is inferred. Task 9.10 therefore remains unchecked rather than being marked
+complete because the release was published.
+
+Further mutating checks are deferred under the maintainer's agreed scope.
+Resumption needs an explicit decision covering feasible operations, charges,
+and cleanup limitations; paid resources and undeletable private networks must
+not be recreated automatically. The separately recorded 0.2.1 read-only check
+confirms authenticated reads only and does not close this gap.

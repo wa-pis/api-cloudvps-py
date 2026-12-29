@@ -87,7 +87,11 @@
 - [x] 9.7 Add an opt-in live integration suite using environment-only credentials and a separate full-mutating mode.
 - [x] 9.8 Implement live-test resource tracking and best-effort cleanup so all created identifiers and cleanup outcomes are reported even after a failure.
 - [x] 9.9 Run the read-only live smoke suite against v1 and v2 with a supplied token and record redacted results (2026-08-12: all 15 checks passed; no credential or account data recorded).
-- [ ] 9.10 Run the authorized full live lifecycle suite with minimum temporary resources, verify every feasible mutating operation, clean up, and record costs/results without exposing the token.
+- [ ] 9.10 **Partial / deferred (provider restrictions; not passed).** Full live lifecycle verification, including per-operation results, cleanup, and costs, remains incomplete. See [verification scope and limitations](release-evidence.md#full-lifecycle-verification-status-task-910).
+  - The maintainer identified provider-side `locked` restrictions; VPC deletion is known to return HTTP 501. Do not treat these restrictions as SDK implementation failures or claim successful cleanup.
+  - The committed evidence does not establish a complete mutating-operation run or a complete cleanup/cost inventory. Unverified operations remain unverified; no historical resource state is inferred.
+  - Further mutating verification is deferred by the agreed scope. Resume only after an explicit decision on feasible operations, charges, and cleanup limitations; do not automatically recreate paid resources or undeletable VPCs.
+  - The 2026-12-29 read-only check of PyPI 0.2.1 passed all 15 reads with zero mutations. It does not complete this mutating lifecycle task.
 
 ## 10. User and maintainer documentation
 

@@ -15,6 +15,20 @@
    Publisher identity, attestations, and installation from a clean environment.
 7. Run the post-release read-only CloudVPS smoke test and check documentation links.
 
+## Live verification scope
+
+Run post-release reads against the exact published version in an isolated
+environment, selecting only `ReadOnlyLiveTests` and leaving
+`CLOUDVPS_FULL_INTEGRATION` unset. Record the version, check outcomes, and the
+fact that no mutations were made; never record tokens or account payloads.
+
+Original modernization task 9.10 remains partial/deferred because a complete
+mutating-operation, cleanup, and cost report is not available. Provider-side
+`locked` restrictions and VPC deletion returning HTTP 501 are known limitations,
+not successful lifecycle checks. Read-only success does not complete that task.
+Do not rerun paid-resource or undeletable-VPC creation automatically; any further
+mutating verification needs an explicit scope and cleanup decision.
+
 ## Monitoring diagnostics
 
 `python tools/check_openapi_drift.py` checks both schema versions independently.
