@@ -8,6 +8,6 @@
 
 ## Verification and delivery
 
-- [ ] Validate OpenSpec, offline checks, distributions, and installed wheel.
-- [ ] Merge after required CI and publish through the protected PyPI workflow.
-- [ ] Verify the published package and document the unresolved provider outage/drift.
+- [x] Validate OpenSpec, offline checks, distributions, and installed wheel.
+- [x] Merge after required CI and publish through the protected PyPI workflow.
+- [x] Verify the published package and document the unresolved provider outage/drift.
