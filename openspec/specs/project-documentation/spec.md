@@ -1,6 +1,10 @@
 # Delta for Project Documentation
 
-## ADDED Requirements
+## Purpose
+
+Define the supported project documentation behavior of api-cloudvps-py.
+
+## Requirements
 
 ### Requirement: Current project identity and support policy
 

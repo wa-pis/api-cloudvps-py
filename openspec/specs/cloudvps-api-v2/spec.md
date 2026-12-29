@@ -1,6 +1,10 @@
 # Delta for CloudVPS API V2
 
-## ADDED Requirements
+## Purpose
+
+Define the supported cloudvps api v2 behavior of api-cloudvps-py.
+
+## Requirements
 
 ### Requirement: Explicit V2 resource namespace
 

@@ -1,6 +1,10 @@
 # Delta for Package Quality
 
-## ADDED Requirements
+## Purpose
+
+Define the supported package quality behavior of api-cloudvps-py.
+
+## Requirements
 
 ### Requirement: Modern standard package metadata
 

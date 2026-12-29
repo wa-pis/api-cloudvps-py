@@ -1,6 +1,10 @@
 # Delta for Secure Release
 
-## ADDED Requirements
+## Purpose
+
+Define the supported secure release behavior of api-cloudvps-py.
+
+## Requirements
 
 ### Requirement: Release only from an approved version tag
 

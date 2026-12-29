@@ -15,6 +15,19 @@
    Publisher identity, attestations, and installation from a clean environment.
 7. Run the post-release read-only CloudVPS smoke test and check documentation links.
 
+## Monitoring diagnostics
+
+`python tools/check_openapi_drift.py` checks both schema versions independently.
+Exit 0 means a complete match, 1 means added/removed operations, and 2 means at
+least one schema was unavailable or invalid (other versions are still reported).
+The workflow summary includes the same report. Downloads are retried once;
+client API mutations are never retried by this script.
+
+For 0.2.1, v1 verification is incomplete because the public endpoint times out.
+The reachable v2 schema adds four reseller operations, which remain outside the
+SDK manifest pending a separate scope decision. Monitoring intentionally stays
+non-green until these conditions are resolved; they are not suppressed for release.
+
 ## Recovery
 
 - Reject the environment deployment to stop a release before upload.
