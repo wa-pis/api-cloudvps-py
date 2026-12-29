@@ -4,8 +4,9 @@ api-cloudvps-py
 |PyPI| |Python| |CI|
 
 An unofficial synchronous Python client for the `REG.Cloud CloudVPS API`_.
-It covers every operation currently published in the CloudVPS `API v1`_ and
-`API v2`_ OpenAPI contracts.
+It covers the CloudVPS `API v1`_ and `API v2`_ operations recorded in the
+committed endpoint manifest. Newly published reseller operations are not yet
+supported. The scheduled OpenAPI check reports additions and removals.
 
 This project is maintained independently and is not an official REG.Cloud SDK.
 

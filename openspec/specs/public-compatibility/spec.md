@@ -1,6 +1,10 @@
 # Delta for Public Compatibility
 
-## ADDED Requirements
+## Purpose
+
+Define the supported public compatibility behavior of api-cloudvps-py.
+
+## Requirements
 
 ### Requirement: Distribution and import identity
 

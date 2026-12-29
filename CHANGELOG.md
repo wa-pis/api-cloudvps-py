@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.2.1 — 2026-12-29
+
+- Require Requests 2.34.2 or newer, below version 3.
+- Check both OpenAPI versions even if one schema is unavailable or invalid.
+- Retry public schema downloads once, bound monitoring runtime, and write a
+  GitHub Actions summary. Exit code 1 means API drift; 2 means incomplete verification.
+- Keep newly discovered reseller operations visible as drift pending a separate
+  SDK scope decision; no reseller methods are introduced in this patch.
+
 ## 0.2.0 — 2026-08-12
 
 ### Added

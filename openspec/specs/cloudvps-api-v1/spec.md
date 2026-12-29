@@ -1,6 +1,10 @@
 # Delta for CloudVPS API V1
 
-## ADDED Requirements
+## Purpose
+
+Define the supported cloudvps api v1 behavior of api-cloudvps-py.
+
+## Requirements
 
 ### Requirement: V1 feedback operations
 

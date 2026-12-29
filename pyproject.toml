@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "api-cloudvps-py"
-version = "0.2.0"
+version = "0.2.1"
 description = "Unofficial Python client for the REG.Cloud CloudVPS API"
 readme = {file = "README.rst", content-type = "text/x-rst"}
 requires-python = ">=3.11"

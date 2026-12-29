@@ -2,8 +2,11 @@
 """Compare the committed endpoint manifest with live REG.Cloud OpenAPI schemas."""
 
 import json
+import os
 import sys
+import time
 from pathlib import Path
+from urllib.error import URLError
 from urllib.request import Request, urlopen
 
 SCHEMAS = {
@@ -15,13 +18,23 @@ METHODS = {"GET", "POST", "PUT", "DELETE", "PATCH"}
 
 def load_json(url):
     request = Request(url, headers={"User-Agent": "api-cloudvps-py-openapi-drift/0.2"})
-    with urlopen(request, timeout=30) as response:  # noqa: S310 - fixed HTTPS URLs
-        return json.load(response)
+    for attempt in range(2):
+        try:
+            with urlopen(request, timeout=15) as response:  # noqa: S310 - fixed HTTPS URLs
+                return json.load(response)
+        except (URLError, TimeoutError, OSError):
+            if attempt == 1:
+                raise
+            time.sleep(1)
 
 
 def inventory(version, schema):
+    if not isinstance(schema, dict) or not isinstance(schema.get("paths"), dict):
+        raise ValueError("schema must contain a paths object")
     operations = set()
     for path, path_item in schema["paths"].items():
+        if not isinstance(path, str) or not isinstance(path_item, dict):
+            raise ValueError("invalid OpenAPI path item")
         if version == "v2" and path.startswith("/v2/"):
             path = path[3:]
         for method in path_item:
@@ -35,20 +48,33 @@ def main():
     manifest_path = Path(__file__).parents[1] / "cloudvps" / "endpoints.json"
     manifest = json.loads(manifest_path.read_text())
     failed = False
+    unavailable = False
+    lines = []
     for version, url in SCHEMAS.items():
         expected = {tuple(operation) for operation in manifest[version]}
-        actual = inventory(version, load_json(url))
+        try:
+            actual = inventory(version, load_json(url))
+        except (URLError, TimeoutError, OSError, ValueError) as error:
+            unavailable = True
+            lines.append(f"{version}: schema unavailable or invalid ({url}): {error}")
+            continue
         added, removed = sorted(actual - expected), sorted(expected - actual)
         if added or removed:
             failed = True
-            print(f"{version} OpenAPI drift detected")
+            lines.append(f"{version} OpenAPI drift detected")
             for operation in added:
-                print("  added:  ", *operation)
+                lines.append(f"  added:   {' '.join(operation)}")
             for operation in removed:
-                print("  removed:", *operation)
+                lines.append(f"  removed: {' '.join(operation)}")
         else:
-            print(f"{version}: {len(actual)} operations match")
-    return int(failed)
+            lines.append(f"{version}: {len(actual)} operations match")
+    report = "\n".join(lines)
+    print(report)
+    summary = os.environ.get("GITHUB_STEP_SUMMARY")
+    if summary:
+        with open(summary, "a", encoding="utf-8") as output:
+            output.write(f"## OpenAPI comparison\n\n```text\n{report}\n```\n")
+    return 2 if unavailable else int(failed)
 
 
 if __name__ == "__main__":

@@ -1,6 +1,10 @@
 # Delta for Client Transport
 
-## ADDED Requirements
+## Purpose
+
+Define the supported client transport behavior of api-cloudvps-py.
+
+## Requirements
 
 ### Requirement: Client instance isolation
 
