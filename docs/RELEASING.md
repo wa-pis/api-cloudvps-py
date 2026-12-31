@@ -54,6 +54,31 @@ implemented later, its manifest entry takes precedence over the exclusion.
 During 0.2.1 verification, the public v1 endpoint timed out. Schema availability
 errors remain failures (exit 2); reseller exclusions do not suppress them.
 
+## Hosted weekly maintenance
+
+The existing `openapi-drift.yml` workflow keeps Monday 06:17 UTC OpenAPI checks
+and adds Tuesday 08:00 UTC (12:00 Europe/Samara) maintenance reports. Manual
+dispatch runs both checks. Tuesday's report runs even when the schema check
+fails and distinguishes API drift (exit 1) from incomplete verification (exit 2).
+
+The Russian Actions summary links the latest master push CI, all open Dependabot
+PRs, and the comparison between the PyPI version tag and the checked-out commit.
+Version differences, unreleased commits, and open dependency PRs are informational;
+they do not cause merges or publication. Failed CI, API drift, or unavailable
+sources fail the workflow. The report uses `gh` and the Python standard library,
+with read-only contents/actions/pull-request permissions and no cloud/PyPI secrets.
+It never runs authenticated cloud smoke tests or deferred lifecycle task 9.10.
+
+Reports live in GitHub Actions, not automatic messages in the Codex chat. Configure
+[Actions notifications](https://docs.github.com/en/actions/concepts/workflows-and-actions/notifications-for-workflow-runs)
+to receive failures. The local heartbeat is paused only after the hosted
+replacement is merged and manually verified; resume it if that migration is reverted.
+
+[GitHub schedule limitations](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#schedule)
+still apply: execution may be delayed, and scheduled workflows in a public repo
+can be disabled after 60 days without repository activity. Monitoring never
+generates artificial commits to bypass that limit.
+
 ## Recovery
 
 - Reject the environment deployment to stop a release before upload.

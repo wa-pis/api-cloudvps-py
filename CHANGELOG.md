@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Move weekly maintenance checks to GitHub-hosted Actions with a Russian summary
+  of CI, API monitoring, Dependabot PRs, and PyPI/repository differences.
 - Treat four explicitly listed reseller billing operations as intentionally
   unsupported in OpenAPI monitoring. Report them without drift failures while
   retaining checks for all other changes and schema availability errors.

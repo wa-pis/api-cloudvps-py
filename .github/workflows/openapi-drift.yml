@@ -1,8 +1,9 @@
-name: OpenAPI drift
+name: OpenAPI and maintenance
 
 on:
   schedule:
     - cron: "17 6 * * 1"
+    - cron: "0 8 * * 2" # Tuesday 12:00 Europe/Samara
   workflow_dispatch:
 
 permissions:
@@ -12,10 +13,41 @@ jobs:
   compare:
     runs-on: ubuntu-latest
     timeout-minutes: 5
+    outputs:
+      schema_status: ${{ steps.comparison.outputs.status }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: "3.14"
       - run: python -m pip install .
-      - run: python tools/check_openapi_drift.py
+      - id: comparison
+        run: |
+          set +e
+          python tools/check_openapi_drift.py
+          status=$?
+          echo "status=$status" >> "$GITHUB_OUTPUT"
+          exit "$status"
+
+  maintenance:
+    name: Weekly maintenance report
+    needs: compare
+    if: ${{ always() && (github.event_name == 'workflow_dispatch' || github.event.schedule == '0 8 * * 2') }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      actions: read
+      pull-requests: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.14"
+      - name: Check CI, Dependabot and PyPI
+        env:
+          GH_TOKEN: ${{ github.token }}
+          OPENAPI_EXIT_CODE: ${{ needs.compare.outputs.schema_status }}
+        run: python -m tools.check_maintenance

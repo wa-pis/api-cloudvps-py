@@ -140,6 +140,12 @@ See `contributing guide`_, `security policy`_, and `release runbook`_. Releases
 are published from GitHub Actions through PyPI Trusted Publishing; no long-lived
 PyPI upload token is stored in the repository.
 
+Weekly maintenance runs in GitHub Actions on Tuesdays at 08:00 UTC, reporting
+CI, public API drift, Dependabot PRs, and PyPI/repository differences in the
+Actions summary. It does not require the maintainer's computer or cloud tokens
+and never merges or publishes automatically. See the `release runbook`_ for
+notification settings and GitHub schedule limitations.
+
 License
 -------
 
